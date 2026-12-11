@@ -48,6 +48,7 @@ describe("Auth API", () => {
     it.each([
       [{ ...validUser, email: "not-an-email" }, "email"],
       [{ ...validUser, password: "short" }, "password"],
+      [{ ...validUser, password: "          " }, "password"],
       [{ ...validUser, name: "" }, "name"],
       [{}, "name"],
     ])("rejects invalid input %#", async (body, field) => {
