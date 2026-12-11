@@ -237,7 +237,7 @@ Cycles, in order: auth → event CRUD and upcoming list → search → booking, 
 - **Debugging.** It diagnosed a Tailwind v4 build error (`@apply` of custom classes needs `@utility`) and a seed timezone issue spotted while reviewing screenshots.
 - **Verification and docs.** It ran an end-to-end smoke test, drove the UI with a headless browser to capture the screenshots, generated the test reports and drafted this README.
 
-Every commit where AI was involved carries a `Co-Authored-By` trailer. The full, unedited chat history is in [`prompts/`](prompts/).
+The full, unedited chat history is in [`prompts/`](prompts/).
 
 **Reflection**
 - *Draft, replace with your own view:* AI made the TDD loop fast. Writing exhaustive edge-case specs (ticket counts, race-safe seat updates, cancellation rules) is tedious by hand, and having them drafted let me focus on reviewing whether the rules were right. The main risks are over-trusting generated code and losing ownership of design decisions. I mitigated these by reading every spec against the brief, running the full suite and type checker at each step, and checking the running app myself.
