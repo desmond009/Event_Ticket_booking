@@ -1,8 +1,8 @@
 # 🎟️ TicketStub: Event Ticket Booking System
 
-A full-stack event ticket booking app built test-first for the Incubyte TDD kata.
-Users browse and search upcoming concerts, conferences, sports and theatre, book
-tickets and manage their bookings. Admins manage the event catalogue and capacity.
+A full-stack event ticket booking app for India, built test-first for the Incubyte TDD kata.
+Users browse and search upcoming concerts, conferences, cricket and football, theatre and stand-up
+across Indian cities, book tickets and manage their bookings. Admins manage the event catalogue and capacity.
 
 | Layer    | Stack |
 |----------|-------|
@@ -43,6 +43,7 @@ tickets and manage their bookings. Admins manage the event catalogue and capacit
 - Add seats to an event, which re-opens sold-out events.
 
 **Quality details**
+- Localised for India: prices in rupees with Indian digit grouping (₹1,50,000), `en-IN` dates and times, and Indian sample events and venues.
 - Responsive from 360px phones up to desktop. Accessible dialogs built on native `<dialog>`, labelled form fields and focus rings.
 - Consistent error envelope `{ error: { code, message, details? } }` with stable machine-readable codes.
 
@@ -97,8 +98,8 @@ The seed creates these accounts:
 
 | Role  | Email                | Password      |
 |-------|----------------------|---------------|
-| Admin | `admin@eventhub.dev` | `Admin@12345` |
-| User  | `demo@eventhub.dev`  | `Demo@12345`  |
+| Admin | `admin@ticketstub.in` | `Admin@12345` |
+| User (Aarav Mehta) | `demo@ticketstub.in` | `Demo@12345` |
 
 Admins can't self-register; this is by design. Override the seeded admin with `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
 
@@ -152,18 +153,18 @@ All endpoints except register and login require `Authorization: Bearer <token>`.
 Event shape:
 
 ```json
-{ "id": 1, "code": "NEON-NIGHTS", "name": "Neon Nights", "venue": "Electric Ballroom",
-  "category": "concert", "startsAt": "2030-02-01T19:30:00.000Z", "price": 45,
-  "seatsAvailable": 120, "description": "…" }
+{ "id": 1, "code": "SUFI-NIGHTS", "name": "Sufi Nights: Qawwali Under the Stars",
+  "venue": "Purana Qila, New Delhi", "category": "concert",
+  "startsAt": "2030-02-01T13:30:00.000Z", "price": 1499, "seatsAvailable": 400, "description": "…" }
 ```
 
-Categories: `concert`, `conference`, `sports`, `theatre`, `comedy`, `festival`, `other`.
+Prices are in Indian rupees (INR). Categories: `concert`, `conference`, `sports`, `theatre`, `comedy`, `festival`, `other`.
 
 Booking shape:
 
 ```json
 { "id": 7, "eventId": 1, "event": { "id": 1, "code": "…", "name": "…", "venue": "…", "category": "concert", "startsAt": "…" },
-  "tickets": 2, "unitPrice": 45, "totalPrice": 90, "status": "confirmed",
+  "tickets": 2, "unitPrice": 1499, "totalPrice": 2998, "status": "confirmed",
   "bookedAt": "…", "cancelledAt": null, "canCancel": true }
 ```
 
@@ -188,12 +189,12 @@ Interpretations I made where the brief left room:
 
 ## Testing and test report
 
-**133 tests, all passing.** Full output is in [`docs/test-report/`](docs/test-report).
+**135 tests, all passing.** Full output is in [`docs/test-report/`](docs/test-report).
 
 | Suite | Files | Tests | Coverage (statements / branches / functions / lines) |
 |-------|-------|-------|------|
 | Backend | 6 | 96 | **98.05% / 93.16% / 99.15% / 98.75%** |
-| Frontend | 8 | 37 | (component and unit specs) |
+| Frontend | 8 | 39 | (component and unit specs) |
 
 - [`docs/test-report/backend.txt`](docs/test-report/backend.txt): verbose run plus coverage table
 - [`docs/test-report/frontend.txt`](docs/test-report/frontend.txt): verbose run
@@ -219,7 +220,7 @@ Run `git log --oneline` to follow the journey. Each feature was built in a **Red
 2. `feat:` commits add the minimum implementation to make them pass (GREEN).
 3. `refactor:` commits improve structure with the suite still green (e.g. extracting typed query helpers, reordering cancellation rule checks).
 
-Cycles, in order: auth → event CRUD and upcoming list → search → booking, add-seats, my-bookings and cancel → config and robustness → frontend API client and booking UI → route guards, login and admin form.
+Cycles, in order: auth → event CRUD and upcoming list → search → booking, add-seats, my-bookings and cancel → config and robustness → frontend API client and booking UI → route guards, login and admin form → Indian localisation (INR, en-IN, Indian data).
 
 ## My AI Usage
 
@@ -232,6 +233,7 @@ Cycles, in order: auth → event CRUD and upcoming list → search → booking, 
 - **Planning.** I gave it the kata PDF and had it propose the stack (Express + TypeScript + SQLite via `node:sqlite`, React + Vite + Tailwind) and a layered architecture (domain → repositories → services → HTTP) with an injectable clock for time-based rules.
 - **Writing tests first.** For each feature it drafted the failing specs from the business rules (e.g. "seats must not change when a booking is rejected", "admins can't cancel other users' bookings"). These were committed as RED before any implementation.
 - **Implementation and refactoring.** It generated the implementation to turn each suite green, then did refactor passes (typed query helpers, clearer cancel-flow ordering).
+- **Localisation.** I asked for the whole app to be Indian; it updated the specs first (₹ with lakh grouping), then the formatting, copy and seed data.
 - **Debugging.** It diagnosed a Tailwind v4 build error (`@apply` of custom classes needs `@utility`) and a seed timezone issue spotted while reviewing screenshots.
 - **Verification and docs.** It ran an end-to-end smoke test, drove the UI with a headless browser to capture the screenshots, generated the test reports and drafted this README.
 

@@ -1,46 +1,48 @@
 
  RUN  v5.1.2 <repo>/frontend
 
- ✓ src/api/client.test.ts > apiRequest > sends JSON and the stored bearer token 6ms
+ ✓ src/api/client.test.ts > apiRequest > sends JSON and the stored bearer token 9ms
  ✓ src/api/client.test.ts > apiRequest > omits the Authorization header when logged out 1ms
- ✓ src/api/client.test.ts > apiRequest > serialises query parameters, skipping empty values 1ms
+ ✓ src/api/client.test.ts > apiRequest > serialises query parameters, skipping empty values 0ms
  ✓ src/api/client.test.ts > apiRequest > resolves to undefined for 204 No Content 1ms
  ✓ src/api/client.test.ts > apiRequest > turns the API error envelope into an ApiError 1ms
  ✓ src/api/client.test.ts > apiRequest > exposes field-level validation details 1ms
  ✓ src/api/client.test.ts > apiRequest > reports network failures with a friendly message 1ms
- ✓ src/api/client.test.ts > apiRequest > clears the token and notifies listeners on 401 1ms
+ ✓ src/api/client.test.ts > apiRequest > clears the token and notifies listeners on 401 0ms
  ✓ src/lib/eventRules.test.ts > bookingAvailability > is bookable when seats remain and the event is in the future 2ms
  ✓ src/lib/eventRules.test.ts > bookingAvailability > is not bookable when sold out 0ms
  ✓ src/lib/eventRules.test.ts > bookingAvailability > is not bookable once the event has started (including the exact start time) 0ms
  ✓ src/lib/eventRules.test.ts > bookingAvailability > reports 'started' over 'sold-out' when both apply 0ms
  ✓ src/lib/eventRules.test.ts > maxTicketsPerBooking > caps the selector at 10 or the seats left, whichever is lower 0ms
- ✓ src/lib/eventRules.test.ts > formatPrice > formats amounts as currency and shows zero as Free 4ms
- ✓ src/auth/RequireAuth.test.tsx > RequireAuth > redirects anonymous visitors to the login page 13ms
- ✓ src/auth/RequireAuth.test.tsx > RequireAuth > shows a loader while the session is being restored 20ms
+ ✓ src/lib/eventRules.test.ts > formatPrice > formats amounts in rupees, dropping paise for whole amounts 1ms
+ ✓ src/lib/eventRules.test.ts > formatPrice > uses Indian digit grouping (lakhs) 0ms
+ ✓ src/lib/eventRules.test.ts > formatPrice > shows zero as Free 0ms
+ ✓ src/auth/RequireAuth.test.tsx > RequireAuth > redirects anonymous visitors to the login page 16ms
+ ✓ src/auth/RequireAuth.test.tsx > RequireAuth > shows a loader while the session is being restored 26ms
  ✓ src/auth/RequireAuth.test.tsx > RequireAuth > renders the page for logged-in users 1ms
  ✓ src/auth/RequireAuth.test.tsx > RequireAuth > sends non-admins away from admin-only pages 1ms
  ✓ src/auth/RequireAuth.test.tsx > RequireAuth > lets admins into admin-only pages 1ms
- ✓ src/components/BookingCard.test.tsx > BookingCard > shows tickets, total and status 18ms
- ✓ src/components/BookingCard.test.tsx > BookingCard > offers Cancel only when the booking can still be cancelled 35ms
+ ✓ src/components/BookingCard.test.tsx > BookingCard > shows tickets, total and status 26ms
+ ✓ src/components/BookingCard.test.tsx > BookingCard > offers Cancel only when the booking can still be cancelled 63ms
  ✓ src/components/BookingCard.test.tsx > BookingCard > hides Cancel for cancelled bookings 2ms
- ✓ src/components/BookingCard.test.tsx > BookingCard > hides Cancel for past bookings 1ms
- ✓ src/components/EventCard.test.tsx > EventCard > shows the key event details 50ms
- ✓ src/components/EventCard.test.tsx > EventCard > calls onBook with the event when Book is clicked 17ms
- ✓ src/components/EventCard.test.tsx > EventCard > disables the Book button when the event is sold out 2ms
+ ✓ src/components/BookingCard.test.tsx > BookingCard > hides Cancel for past bookings 3ms
+ ✓ src/components/EventCard.test.tsx > EventCard > shows the key event details 65ms
+ ✓ src/components/EventCard.test.tsx > EventCard > calls onBook with the event when Book is clicked 33ms
+ ✓ src/components/EventCard.test.tsx > EventCard > disables the Book button when the event is sold out 3ms
  ✓ src/components/EventCard.test.tsx > EventCard > disables the Book button when the event has already started 2ms
- ✓ src/components/EventCard.test.tsx > EventCard > flags events that are almost sold out 1ms
- ✓ src/components/BookingDialog.test.tsx > BookingDialog > starts at one ticket and shows the running total 59ms
- ✓ src/components/BookingDialog.test.tsx > BookingDialog > does not let the user go below 1 or above the seats available 11ms
- ✓ src/components/BookingDialog.test.tsx > BookingDialog > confirms the chosen number of tickets 26ms
- ✓ src/components/BookingDialog.test.tsx > BookingDialog > shows the server's error message if booking fails 10ms
- ✓ src/pages/LoginPage.test.tsx > LoginPage > logs in with the entered credentials and goes to the events page 131ms
- ✓ src/pages/LoginPage.test.tsx > LoginPage > shows the server's error when credentials are wrong 65ms
- ✓ src/components/EventForm.test.tsx > EventForm > submits a complete, correctly typed payload when creating 197ms
- ✓ src/components/EventForm.test.tsx > EventForm > prefills an existing event and leaves seats out of updates 10ms
- ✓ src/components/EventForm.test.tsx > EventForm > shows field errors returned by the API next to the right field 11ms
+ ✓ src/components/EventCard.test.tsx > EventCard > flags events that are almost sold out 9ms
+ ✓ src/components/BookingDialog.test.tsx > BookingDialog > starts at one ticket and shows the running total 115ms
+ ✓ src/components/BookingDialog.test.tsx > BookingDialog > does not let the user go below 1 or above the seats available 38ms
+ ✓ src/components/BookingDialog.test.tsx > BookingDialog > confirms the chosen number of tickets 38ms
+ ✓ src/components/BookingDialog.test.tsx > BookingDialog > shows the server's error message if booking fails 22ms
+ ✓ src/components/EventForm.test.tsx > EventForm > submits a complete, correctly typed payload when creating 336ms
+ ✓ src/components/EventForm.test.tsx > EventForm > prefills an existing event and leaves seats out of updates 13ms
+ ✓ src/components/EventForm.test.tsx > EventForm > shows field errors returned by the API next to the right field 22ms
+ ✓ src/pages/LoginPage.test.tsx > LoginPage > logs in with the entered credentials and goes to the events page 281ms
+ ✓ src/pages/LoginPage.test.tsx > LoginPage > shows the server's error when credentials are wrong 112ms
 
  Test Files  8 passed (8)
-      Tests  37 passed (37)
-   Start at  13:51:41
-   Duration  1.11s (environment 66%, setup 15%, tests 12%, import 5%, transform 2%, worker 1%)
+      Tests  39 passed (39)
+   Start at  14:33:26
+   Duration  1.50s (environment 61%, tests 17%, setup 15%, import 4%, transform 2%, worker 1%)
 
