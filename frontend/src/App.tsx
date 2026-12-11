@@ -1,5 +1,6 @@
-import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
-import { AuthProvider, useAuth } from "./auth/AuthContext";
+import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom";
+import { AuthProvider } from "./auth/AuthContext";
+import { GuestOnly } from "./auth/GuestOnly";
 import { RequireAuth } from "./auth/RequireAuth";
 import { Navbar } from "./components/Navbar";
 import { ToastProvider } from "./components/Toast";
@@ -20,12 +21,6 @@ function AppLayout() {
       </main>
     </RequireAuth>
   );
-}
-
-/** Logged-in users visiting /login or /register are sent to the app. */
-function GuestOnly({ children }: { children: React.ReactNode }) {
-  const { status } = useAuth();
-  return status === "authenticated" ? <Navigate to="/" replace /> : <>{children}</>;
 }
 
 export default function App() {

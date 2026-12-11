@@ -11,6 +11,7 @@ import { Spinner } from "../components/Spinner";
 import { useToast } from "../components/Toast";
 import { formatPrice } from "../lib/eventRules";
 import { errorMessage } from "../lib/errors";
+import { validateFilters } from "../lib/filterValidation";
 import { pluralise } from "../lib/format";
 import { useDebounced } from "../lib/useDebounced";
 import { useNow } from "../lib/useNow";
@@ -25,7 +26,10 @@ export function EventsPage() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [booking, setBooking] = useState<EventItem | null>(null);
 
+  const filterProblem = validateFilters(debouncedFilters);
+
   const load = useCallback(async () => {
+    if (validateFilters(debouncedFilters)) return; // invalid combo: hint shown instead of querying
     try {
       setEvents(await eventsApi.search(debouncedFilters));
       setLoadError(null);
@@ -40,7 +44,13 @@ export function EventsPage() {
 
   const confirmBooking = async (tickets: number) => {
     if (!booking) return;
-    const result = await eventsApi.book(booking.id, tickets);
+    let result;
+    try {
+      result = await eventsApi.book(booking.id, tickets);
+    } catch (err) {
+      load(); // seats may have changed under us (e.g. someone else booked); refresh the cards
+      throw err;
+    }
     setBooking(null);
     toast(`Booked ${pluralise(tickets, "ticket")} for ${booking.name} · ${formatPrice(result.totalPrice)}`);
     load();
@@ -64,7 +74,11 @@ export function EventsPage() {
 
       <FilterBar filters={filters} onChange={setFilters} />
 
-      {loadError ? (
+      {filterProblem ? (
+        <p role="alert" className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          ⚠️ {filterProblem}
+        </p>
+      ) : loadError ? (
         <EmptyState emoji="🛰️" title="Couldn't load events">
           {loadError}{" "}
           <button className="font-semibold text-coral underline" onClick={load}>
