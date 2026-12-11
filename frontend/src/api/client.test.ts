@@ -73,7 +73,7 @@ describe("apiRequest", () => {
       }),
     );
 
-    const error: ApiError = await apiRequest("/auth/register").catch((e) => e);
+    const error = (await apiRequest("/auth/register").catch((e) => e)) as ApiError;
 
     expect(error.fieldErrors).toEqual({ email: "Invalid" });
   });
