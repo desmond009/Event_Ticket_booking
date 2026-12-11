@@ -1,4 +1,4 @@
-import type { Database } from "../db/database";
+import { queryOne, type Database } from "../db/database";
 import type { Role, User } from "../domain/user";
 
 interface UserRow {
@@ -31,32 +31,26 @@ export class UserRepository {
   constructor(private readonly db: Database) {}
 
   create(user: NewUser): User {
-    const row = this.db
-      .prepare(
-        `INSERT INTO users (name, email, password_hash, role, created_at)
-         VALUES (?, ?, ?, ?, ?) RETURNING *`,
-      )
-      .get(
-        user.name,
-        user.email.toLowerCase(),
-        user.passwordHash,
-        user.role ?? "user",
-        new Date().toISOString(),
-      ) as unknown as UserRow;
+    const row = queryOne<UserRow>(
+      this.db,
+      `INSERT INTO users (name, email, password_hash, role, created_at)
+       VALUES (?, ?, ?, ?, ?) RETURNING *`,
+      user.name,
+      user.email.toLowerCase(),
+      user.passwordHash,
+      user.role ?? "user",
+      new Date().toISOString(),
+    )!;
     return toUser(row);
   }
 
   findByEmail(email: string): User | undefined {
-    const row = this.db
-      .prepare("SELECT * FROM users WHERE email = ?")
-      .get(email.toLowerCase()) as unknown as UserRow | undefined;
+    const row = queryOne<UserRow>(this.db, "SELECT * FROM users WHERE email = ?", email.toLowerCase());
     return row && toUser(row);
   }
 
   findById(id: number): User | undefined {
-    const row = this.db.prepare("SELECT * FROM users WHERE id = ?").get(id) as unknown as
-      | UserRow
-      | undefined;
+    const row = queryOne<UserRow>(this.db, "SELECT * FROM users WHERE id = ?", id);
     return row && toUser(row);
   }
 }

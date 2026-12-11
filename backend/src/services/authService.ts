@@ -1,5 +1,5 @@
 import { ConflictError, UnauthenticatedError } from "../domain/errors";
-import { toPublicUser, type PublicUser } from "../domain/user";
+import { toPublicUser, type PublicUser, type User } from "../domain/user";
 import type { UserRepository } from "../repositories/userRepository";
 import { hashPassword, verifyPassword } from "./passwordHasher";
 import type { TokenService } from "./tokenService";
@@ -45,7 +45,7 @@ export class AuthService {
     return toPublicUser(user);
   }
 
-  private authResultFor(user: Parameters<typeof toPublicUser>[0]): AuthResult {
+  private authResultFor(user: User): AuthResult {
     return {
       token: this.tokens.issue({ userId: user.id, role: user.role }),
       user: toPublicUser(user),

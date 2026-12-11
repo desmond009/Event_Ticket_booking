@@ -1,4 +1,4 @@
-import type { Database } from "../db/database";
+import { queryAll, queryOne, type Database } from "../db/database";
 import type { Event, EventCategory, EventDetails } from "../domain/event";
 
 interface EventRow {
@@ -41,44 +41,39 @@ export class EventRepository {
   constructor(private readonly db: Database) {}
 
   create(details: EventDetails): Event {
-    const row = this.db
-      .prepare(
-        `INSERT INTO events (code, name, venue, category, starts_at, price_cents, seats_available, description)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING *`,
-      )
-      .get(
-        details.code,
-        details.name,
-        details.venue,
-        details.category,
-        details.startsAt,
-        details.priceCents,
-        details.seatsAvailable,
-        details.description,
-      ) as unknown as EventRow;
+    const row = queryOne<EventRow>(
+      this.db,
+      `INSERT INTO events (code, name, venue, category, starts_at, price_cents, seats_available, description)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING *`,
+      details.code,
+      details.name,
+      details.venue,
+      details.category,
+      details.startsAt,
+      details.priceCents,
+      details.seatsAvailable,
+      details.description,
+    )!;
     return toEvent(row);
   }
 
   findById(id: number): Event | undefined {
-    const row = this.db.prepare("SELECT * FROM events WHERE id = ?").get(id) as unknown as
-      | EventRow
-      | undefined;
+    const row = queryOne<EventRow>(this.db, "SELECT * FROM events WHERE id = ?", id);
     return row && toEvent(row);
   }
 
   findByCode(code: string): Event | undefined {
-    const row = this.db.prepare("SELECT * FROM events WHERE code = ?").get(code) as unknown as
-      | EventRow
-      | undefined;
+    const row = queryOne<EventRow>(this.db, "SELECT * FROM events WHERE code = ?", code);
     return row && toEvent(row);
   }
 
   /** Events starting strictly after `now`, soonest first. */
   findUpcoming(now: Date): Event[] {
-    const rows = this.db
-      .prepare("SELECT * FROM events WHERE starts_at > ? ORDER BY starts_at ASC, id ASC")
-      .all(now.toISOString()) as unknown as EventRow[];
-    return rows.map(toEvent);
+    return queryAll<EventRow>(
+      this.db,
+      "SELECT * FROM events WHERE starts_at > ? ORDER BY starts_at ASC, id ASC",
+      now.toISOString(),
+    ).map(toEvent);
   }
 
   update(id: number, changes: Partial<EventDetails>): Event | undefined {
@@ -89,9 +84,12 @@ export class EventRepository {
     if (entries.length === 0) return this.findById(id);
 
     const assignments = entries.map(([key]) => `${COLUMNS[key]} = ?`).join(", ");
-    const row = this.db
-      .prepare(`UPDATE events SET ${assignments} WHERE id = ? RETURNING *`)
-      .get(...entries.map(([, value]) => value), id) as unknown as EventRow | undefined;
+    const row = queryOne<EventRow>(
+      this.db,
+      `UPDATE events SET ${assignments} WHERE id = ? RETURNING *`,
+      ...entries.map(([, value]) => value),
+      id,
+    );
     return row && toEvent(row);
   }
 

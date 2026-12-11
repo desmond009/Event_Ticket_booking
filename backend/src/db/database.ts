@@ -60,3 +60,15 @@ export function inTransaction<T>(db: Database, work: () => T): T {
     throw error;
   }
 }
+
+type SqlParam = string | number | bigint | null;
+
+/** Runs a statement expected to return at most one row, typed as `T`. */
+export function queryOne<T>(db: Database, sql: string, ...params: SqlParam[]): T | undefined {
+  return db.prepare(sql).get(...params) as T | undefined;
+}
+
+/** Runs a statement returning many rows, typed as `T`. */
+export function queryAll<T>(db: Database, sql: string, ...params: SqlParam[]): T[] {
+  return db.prepare(sql).all(...params) as T[];
+}
