@@ -54,3 +54,15 @@ export const normaliseEventCode = (code: string): string => code.trim().toUpperC
 
 export const hasStarted = (event: Pick<Event, "startsAt">, now: Date): boolean =>
   new Date(event.startsAt).getTime() <= now.getTime();
+
+/** All criteria are optional and combined with AND. Text matches are partial and case-insensitive. */
+export interface EventSearchCriteria {
+  text?: string; // matches name, venue or code
+  name?: string;
+  venue?: string;
+  category?: EventCategory;
+  from?: Date;
+  to?: Date;
+  minPriceCents?: number;
+  maxPriceCents?: number;
+}

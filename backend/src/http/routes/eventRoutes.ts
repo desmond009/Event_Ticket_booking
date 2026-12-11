@@ -2,7 +2,12 @@ import { Router, type Request } from "express";
 import { NotFoundError } from "../../domain/errors";
 import type { EventService } from "../../services/eventService";
 import { requireAdmin } from "../middleware/authenticate";
-import { createEventSchema, eventIdParam, updateEventSchema } from "../validation/eventSchemas";
+import {
+  createEventSchema,
+  eventIdParam,
+  searchEventsSchema,
+  updateEventSchema,
+} from "../validation/eventSchemas";
 import { validate } from "../validation/validate";
 
 /** Parses `:id`; a malformed id is indistinguishable from a missing event. */
@@ -18,6 +23,11 @@ export function eventRoutes(events: EventService): Router {
 
   router.get("/", (_req, res) => {
     res.json({ events: events.listUpcoming() });
+  });
+
+  // Must be registered before "/:id" so "search" is not parsed as an id.
+  router.get("/search", (req, res) => {
+    res.json({ events: events.search(validate(searchEventsSchema, req.query)) });
   });
 
   router.get("/:id", (req, res) => {

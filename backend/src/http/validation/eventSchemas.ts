@@ -43,3 +43,30 @@ export const updateEventSchema = z
   .refine((value) => Object.keys(value).length > 0, "Provide at least one field to update");
 
 export const eventIdParam = z.coerce.number().int().positive();
+
+/** Query strings arrive as text; blank values are treated as "not provided". */
+const blankToUndefined = (value: unknown) =>
+  typeof value === "string" && value.trim() === "" ? undefined : value;
+
+const optionalText = z.preprocess(blankToUndefined, z.string().trim().max(100).optional());
+const optionalAmount = z.preprocess(blankToUndefined, z.coerce.number().min(0).optional());
+
+export const searchEventsSchema = z
+  .object({
+    q: optionalText,
+    name: optionalText,
+    venue: optionalText,
+    category: z.preprocess(blankToUndefined, z.enum(EVENT_CATEGORIES).optional()),
+    from: z.preprocess(blankToUndefined, isoDateTime.optional()),
+    to: z.preprocess(blankToUndefined, isoDateTime.optional()),
+    minPrice: optionalAmount,
+    maxPrice: optionalAmount,
+  })
+  .superRefine((value, ctx) => {
+    if (value.minPrice !== undefined && value.maxPrice !== undefined && value.minPrice > value.maxPrice) {
+      ctx.addIssue({ code: "custom", path: ["maxPrice"], message: "maxPrice must be ≥ minPrice" });
+    }
+    if (value.from && value.to && value.from > value.to) {
+      ctx.addIssue({ code: "custom", path: ["to"], message: "'to' must be on or after 'from'" });
+    }
+  });

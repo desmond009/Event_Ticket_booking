@@ -7,8 +7,20 @@ import {
   type EventCategory,
   type EventDetails,
   type EventDto,
+  type EventSearchCriteria,
 } from "../domain/event";
 import type { EventRepository } from "../repositories/eventRepository";
+
+export interface EventSearchInput {
+  q?: string;
+  name?: string;
+  venue?: string;
+  category?: EventCategory;
+  from?: string;
+  to?: string;
+  minPrice?: number;
+  maxPrice?: number;
+}
 
 export interface EventInput {
   code: string;
@@ -51,6 +63,24 @@ export class EventService {
 
   listUpcoming(): EventDto[] {
     return this.events.findUpcoming(this.clock.now()).map(toEventDto);
+  }
+
+  /**
+   * Searches the catalogue. Without an explicit `from`, only events that have
+   * not started yet are returned, matching the "upcoming events" listing.
+   */
+  search(input: EventSearchInput): EventDto[] {
+    const criteria: EventSearchCriteria = {
+      text: input.q,
+      name: input.name,
+      venue: input.venue,
+      category: input.category,
+      from: input.from ? new Date(input.from) : this.clock.now(),
+      to: input.to ? new Date(input.to) : undefined,
+      minPriceCents: input.minPrice === undefined ? undefined : amountToCents(input.minPrice),
+      maxPriceCents: input.maxPrice === undefined ? undefined : amountToCents(input.maxPrice),
+    };
+    return this.events.search(criteria).map(toEventDto);
   }
 
   get(id: number): EventDto {

@@ -1,5 +1,5 @@
 import { queryAll, queryOne, type Database } from "../db/database";
-import type { Event, EventCategory, EventDetails } from "../domain/event";
+import type { Event, EventCategory, EventDetails, EventSearchCriteria } from "../domain/event";
 
 interface EventRow {
   id: number;
@@ -76,6 +76,40 @@ export class EventRepository {
     ).map(toEvent);
   }
 
+  /** Builds a parameterised WHERE clause from whichever criteria are present. */
+  search(criteria: EventSearchCriteria): Event[] {
+    const conditions: string[] = [];
+    const params: (string | number)[] = [];
+    const where = (sql: string, ...values: (string | number)[]) => {
+      conditions.push(sql);
+      params.push(...values);
+    };
+
+    if (criteria.text) {
+      const pattern = likePattern(criteria.text);
+      where(
+        "(name LIKE ? ESCAPE '\\' OR venue LIKE ? ESCAPE '\\' OR code LIKE ? ESCAPE '\\')",
+        pattern,
+        pattern,
+        pattern,
+      );
+    }
+    if (criteria.name) where("name LIKE ? ESCAPE '\\'", likePattern(criteria.name));
+    if (criteria.venue) where("venue LIKE ? ESCAPE '\\'", likePattern(criteria.venue));
+    if (criteria.category) where("category = ?", criteria.category);
+    if (criteria.from) where("starts_at >= ?", criteria.from.toISOString());
+    if (criteria.to) where("starts_at <= ?", criteria.to.toISOString());
+    if (criteria.minPriceCents !== undefined) where("price_cents >= ?", criteria.minPriceCents);
+    if (criteria.maxPriceCents !== undefined) where("price_cents <= ?", criteria.maxPriceCents);
+
+    const whereClause = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
+    return queryAll<EventRow>(
+      this.db,
+      `SELECT * FROM events ${whereClause} ORDER BY starts_at ASC, id ASC`,
+      ...params,
+    ).map(toEvent);
+  }
+
   update(id: number, changes: Partial<EventDetails>): Event | undefined {
     const entries = Object.entries(changes).filter(([, value]) => value !== undefined) as [
       keyof EventDetails,
@@ -97,3 +131,6 @@ export class EventRepository {
     return Number(this.db.prepare("DELETE FROM events WHERE id = ?").run(id).changes) > 0;
   }
 }
+
+/** Wraps user text in % wildcards, escaping any LIKE metacharacters it contains. */
+const likePattern = (text: string): string => `%${text.replace(/[\\%_]/g, (ch) => `\\${ch}`)}%`;
