@@ -1,4 +1,4 @@
-import { centsToAmount, hasStarted, type Event, type EventCategory } from "./event";
+import { centsToAmount, hasStarted, type Event } from "./event";
 
 export type BookingStatus = "confirmed" | "cancelled";
 
@@ -51,5 +51,3 @@ export const toBookingDto = (booking: BookingWithEvent, now: Date): BookingDto =
   cancelledAt: booking.cancelledAt,
   canCancel: isCancellable(booking, now),
 });
-
-export type { EventCategory };

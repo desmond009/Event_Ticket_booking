@@ -9,6 +9,9 @@ import type { EventRepository } from "../repositories/eventRepository";
 const eventAlreadyStarted = () =>
   new ConflictError("EVENT_ALREADY_STARTED", "This event has already started");
 
+const alreadyCancelled = () =>
+  new ConflictError("BOOKING_ALREADY_CANCELLED", "This booking has already been cancelled");
+
 /**
  * Booking and cancellation. Each operation runs in a single transaction so the
  * booking record and the event's seat count always change together.
@@ -55,10 +58,10 @@ export class BookingService {
       if (booking.userId !== userId) {
         throw new ForbiddenError("You can only cancel your own bookings");
       }
-      if (booking.status === "cancelled" || !this.bookings.markCancelled(booking.id, now.toISOString())) {
-        throw new ConflictError("BOOKING_ALREADY_CANCELLED", "This booking has already been cancelled");
-      }
+      if (booking.status === "cancelled") throw alreadyCancelled();
       if (hasStarted(booking.event, now)) throw eventAlreadyStarted();
+      // The guarded update is the source of truth if two cancels race each other.
+      if (!this.bookings.markCancelled(booking.id, now.toISOString())) throw alreadyCancelled();
 
       this.events.increaseSeats(booking.eventId, booking.tickets);
       return this.bookings.findById(booking.id)!;
