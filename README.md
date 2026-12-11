@@ -226,8 +226,6 @@ Cycles, in order: auth → event CRUD and upcoming list → search → booking, 
 
 ## My AI Usage
 
-> ✍️ *Personalise this section in your own words before submitting. The interviewers will ask about it.*
-
 **Tools used**
 - **Claude Code** (Anthropic's agentic coding CLI), running **Claude Opus 5.5**.
 
@@ -242,4 +240,15 @@ Cycles, in order: auth → event CRUD and upcoming list → search → booking, 
 Every commit where AI was involved carries a `Co-authored-by` trailer crediting Claude. The full, unedited chat history is in [`prompts/`](prompts/).
 
 **Reflection**
-- *Draft, replace with your own view:* AI made the TDD loop fast. Writing exhaustive edge-case specs (ticket counts, race-safe seat updates, cancellation rules) is tedious by hand, and having them drafted let me focus on reviewing whether the rules were right. The main risks are over-trusting generated code and losing ownership of design decisions. I mitigated these by reading every spec against the brief, running the full suite and type checker at each step, and checking the running app myself.
+
+AI sped up the TDD loop more than any other part of the work. Writing every edge-case spec by hand (ticket counts of 0 or 1.5, booking an event that has already started, two people grabbing the last seat, cancelling the same booking twice) would have taken me most of the time I had. With the specs drafted for me, I could spend that time checking each one against the brief and asking whether the rule was actually right.
+
+It wasn't hands-off. I still had to make calls the brief didn't make for me: storing money as integer paise so totals never drift, putting the clock behind an interface so time-based rules could be tested, and localising the whole app for India. When I tested the running app myself, I found four bugs that every green test had missed:
+- After logging in, you were sent to the home page instead of back to where you started.
+- A stale *Book* button stayed active after a booking failed.
+- Inverted price or date filters only showed a vague error.
+- A password made only of spaces was accepted.
+
+Each of those went back through red → green with a new test.
+
+My takeaway is that the generated code and tests were only as good as my review of them. A passing suite showed that the code matched the specs. It didn't show that the specs, or the product, were right, so I had to check those myself.
