@@ -5,3 +5,6 @@ coverage/
 *.db-journal
 .env
 .DS_Store
+data/
+*.db-wal
+*.db-shm

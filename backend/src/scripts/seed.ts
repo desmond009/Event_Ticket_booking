@@ -30,11 +30,11 @@ const accounts = [
   { name: "Demo User", email: "demo@eventhub.dev", password: "Demo@12345", role: "user" as const },
 ];
 
-/** Returns an ISO date `days` from now at the given UTC hour, so sample events are always upcoming. */
-const daysFromNow = (days: number, hourUtc: number) => {
+/** Returns an ISO date `days` from now at the given local hour, so sample events are always upcoming. */
+const daysFromNow = (days: number, hour: number) => {
   const date = new Date();
-  date.setUTCDate(date.getUTCDate() + days);
-  date.setUTCHours(hourUtc, 0, 0, 0);
+  date.setDate(date.getDate() + days);
+  date.setHours(hour, 0, 0, 0);
   return date.toISOString();
 };
 
