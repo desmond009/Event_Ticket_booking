@@ -21,6 +21,7 @@ across Indian cities, book tickets and manage their bookings. Admins manage the 
 - [Getting started](#getting-started)
 - [API reference](#api-reference)
 - [Business rules and how they're enforced](#business-rules-and-how-theyre-enforced)
+- [Deployment](#deployment)
 - [Testing and test report](#testing-and-test-report)
 - [Screenshots](#screenshots)
 - [Development process (TDD)](#development-process-tdd)
@@ -187,13 +188,29 @@ Interpretations I made where the brief left room:
 - Search defaults to upcoming events. Passing an earlier `from` lets admins see past events.
 - Deleting an event deletes its bookings (cascade).
 
+## Deployment
+
+In production the app runs as a single service: Express serves the API under `/api` and the built React app for every other path. Setting `STATIC_DIR` turns this on, and it is covered by `backend/tests/staticSite.test.ts`.
+
+[`render.yaml`](render.yaml) is a [Render](https://render.com) Blueprint for the free plan:
+
+1. On Render, choose **New → Blueprint** and connect this GitHub repo.
+2. Render reads `render.yaml`. It builds the frontend, installs the backend, generates a random `JWT_SECRET` and sets `TZ=Asia/Kolkata`.
+3. On every start the service seeds the demo accounts and events, then starts the server.
+
+Limitations of the free plan:
+- **There's no persistent disk.** The SQLite file is reset whenever the service restarts or redeploys, and the seed then restores the demo data.
+- **The service sleeps after about 15 minutes without traffic.** The first request after that takes around 30–60 seconds while it wakes.
+
+For lasting data, attach a Render disk (paid) and point `DATABASE_FILE` at it.
+
 ## Testing and test report
 
-**143 tests, all passing.** Full output is in [`docs/test-report/`](docs/test-report).
+**149 tests, all passing.** Full output is in [`docs/test-report/`](docs/test-report).
 
 | Suite | Files | Tests | Coverage (statements / branches / functions / lines) |
 |-------|-------|-------|------|
-| Backend | 6 | 97 | **98.05% / 93.16% / 99.15% / 98.75%** |
+| Backend | 7 | 103 | **98.08% / 93.33% / 99.16% / 98.77%** |
 | Frontend | 10 | 46 | (component and unit specs) |
 
 - [`docs/test-report/backend.txt`](docs/test-report/backend.txt): verbose run plus coverage table

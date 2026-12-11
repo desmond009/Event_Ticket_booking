@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import express, { type Express } from "express";
 import cors from "cors";
 import type { Database } from "../db/database";
@@ -20,13 +21,15 @@ export interface AppDependencies {
   clock: Clock;
   auth: TokenConfig;
   corsOrigin?: string;
+  /** Built SPA directory. When set, the API also serves the frontend (single-service deploy). */
+  staticDir?: string;
 }
 
 /**
  * Composition root: wires repositories, services and routes together.
  * Everything is injected so tests can supply an isolated DB and a fixed clock.
  */
-export function createApp({ db, clock, auth, corsOrigin }: AppDependencies): Express {
+export function createApp({ db, clock, auth, corsOrigin, staticDir }: AppDependencies): Express {
   const tokens = new TokenService(auth);
   const users = new UserRepository(db);
   const authService = new AuthService(users, tokens);
@@ -45,6 +48,15 @@ export function createApp({ db, clock, auth, corsOrigin }: AppDependencies): Exp
   app.use("/api/auth", authRoutes(authService, requireAuth));
   app.use("/api/events", requireAuth, eventRoutes(eventService, bookingService));
   app.use("/api/bookings", requireAuth, bookingRoutes(bookingService));
+
+  if (staticDir) {
+    const root = resolve(staticDir);
+    app.use(express.static(root));
+    // Client-side routes (/bookings, /admin, …) all load the SPA shell; /api stays JSON.
+    app.get(/^(?!\/api(\/|$)).*/, (_req, res) => {
+      res.sendFile("index.html", { root });
+    });
+  }
 
   app.use(notFoundHandler);
   app.use(errorHandler);

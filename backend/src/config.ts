@@ -4,6 +4,7 @@ export interface Config {
   jwtSecret: string;
   jwtExpiresIn: string;
   corsOrigin: string;
+  staticDir?: string;
 }
 
 const DEV_JWT_SECRET = "dev-only-insecure-secret-change-me";
@@ -26,5 +27,6 @@ export function loadConfig(env: NodeJS.ProcessEnv): Config {
     jwtSecret: env.JWT_SECRET ?? DEV_JWT_SECRET,
     jwtExpiresIn: env.JWT_EXPIRES_IN ?? "12h",
     corsOrigin: env.CORS_ORIGIN ?? "http://localhost:5173",
+    staticDir: env.STATIC_DIR || undefined,
   };
 }

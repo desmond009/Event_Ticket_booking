@@ -11,6 +11,7 @@ const app = createApp({
   clock: new SystemClock(),
   auth: { jwtSecret: config.jwtSecret, jwtExpiresIn: config.jwtExpiresIn },
   corsOrigin: config.corsOrigin,
+  staticDir: config.staticDir,
 });
 
 app.listen(config.port, () => {
