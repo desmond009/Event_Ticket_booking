@@ -189,15 +189,17 @@ Interpretations I made where the brief left room:
 
 ## Testing and test report
 
-**135 tests, all passing.** Full output is in [`docs/test-report/`](docs/test-report).
+**143 tests, all passing.** Full output is in [`docs/test-report/`](docs/test-report).
 
 | Suite | Files | Tests | Coverage (statements / branches / functions / lines) |
 |-------|-------|-------|------|
-| Backend | 6 | 96 | **98.05% / 93.16% / 99.15% / 98.75%** |
-| Frontend | 8 | 39 | (component and unit specs) |
+| Backend | 6 | 97 | **98.05% / 93.16% / 99.15% / 98.75%** |
+| Frontend | 10 | 46 | (component and unit specs) |
 
 - [`docs/test-report/backend.txt`](docs/test-report/backend.txt): verbose run plus coverage table
 - [`docs/test-report/frontend.txt`](docs/test-report/frontend.txt): verbose run
+
+**Exploratory end-to-end testing.** Beyond the automated suites, the running app was exercised in a real (headless) browser and directly through the API: 44 API edge cases and 34 UI scenarios. These include 10 simultaneous bookings for 4 seats (exactly 4 succeed), racing double-cancels, a double-clicked Confirm button, stale pages after someone else books, tampered tokens, HTML/SQL-like input, inverted filter ranges, clamping of the ticket picker and mobile layout. Four bugs were found this way and fixed test-first (see the `test:` → `fix:` commits): login return-to, stale "Book" after a failed booking, unclear filter errors, and whitespace-only passwords.
 
 Backend specs drive the real Express app through Supertest against a fresh SQLite database per test. Frontend specs cover the API client, the client-side booking rules, and the interactive components (Book button states, quantity limits, cancel visibility, route guards, login, admin form).
 
