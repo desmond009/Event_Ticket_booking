@@ -12,7 +12,7 @@ describe("Bookings API", () => {
     adminToken = (await loginAsAdmin(ctx)).token;
     userToken = (await registerUser(ctx.app)).token;
     event = await createEvent(ctx.app, adminToken, {
-      price: 25.5,
+      price: 250.5,
       seatsAvailable: 10,
       startsAt: "2030-01-20T18:00:00.000Z",
     });
@@ -34,8 +34,8 @@ describe("Bookings API", () => {
         id: expect.any(Number),
         eventId: event.id,
         tickets: 3,
-        unitPrice: 25.5,
-        totalPrice: 76.5,
+        unitPrice: 250.5,
+        totalPrice: 751.5,
         status: "confirmed",
         bookedAt: "2030-01-01T10:00:00.000Z",
         cancelledAt: null,
@@ -55,12 +55,12 @@ describe("Bookings API", () => {
       await request(ctx.app)
         .put(`/api/events/${event.id}`)
         .set(bearer(adminToken))
-        .send({ price: 999 })
+        .send({ price: 9999 })
         .expect(200);
 
       const mine = await request(ctx.app).get("/api/bookings/me").set(bearer(userToken));
 
-      expect(mine.body.bookings[0]).toMatchObject({ id: res.body.booking.id, totalPrice: 51 });
+      expect(mine.body.bookings[0]).toMatchObject({ id: res.body.booking.id, totalPrice: 501 });
     });
 
     it.each([
@@ -166,7 +166,7 @@ describe("Bookings API", () => {
       expect(res.body.bookings[0].event).toMatchObject({
         id: event.id,
         name: expect.any(String),
-        venue: "Main Arena",
+        venue: "NSCI Dome, Mumbai",
         startsAt: "2030-01-20T18:00:00.000Z",
       });
     });

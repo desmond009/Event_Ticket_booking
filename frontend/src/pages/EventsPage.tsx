@@ -52,12 +52,12 @@ export function EventsPage() {
         <div aria-hidden className="absolute -top-10 -right-10 size-56 rounded-full bg-coral/80 blur-2xl" />
         <div aria-hidden className="absolute -bottom-16 right-40 size-48 rounded-full bg-plum/70 blur-2xl" />
         <div className="relative max-w-2xl">
-          <p className="mb-3 font-mono text-xs tracking-widest text-coral uppercase">Hey {user?.name.split(" ")[0]} 👋</p>
+          <p className="mb-3 font-mono text-xs tracking-widest text-coral uppercase">Namaste {user?.name.split(" ")[0]} 🙏</p>
           <h1 className="text-4xl leading-[1.05] font-extrabold sm:text-6xl">
-            What are you in the mood for <span className="text-coral">tonight?</span>
+            Kya plan hai <span className="text-coral">aaj?</span>
           </h1>
           <p className="mt-4 text-paper/70">
-            Find a gig, a talk, a match or a show, and book your seats in a couple of taps.
+            Concerts, cricket, theatre and stand-up from Mumbai to Kolkata. Book your seats in a couple of taps.
           </p>
         </div>
       </section>

@@ -83,7 +83,7 @@ export function AdminPage() {
           ["All events", stats.total],
           ["Upcoming", stats.upcoming],
           ["Sold out", stats.soldOut],
-          ["Open seats", stats.seats.toLocaleString("en-GB")],
+          ["Open seats", stats.seats.toLocaleString("en-IN")],
         ].map(([label, value]) => (
           <div key={label} className="card p-4">
             <dt className="text-xs font-semibold tracking-wider text-ink-soft uppercase">{label}</dt>

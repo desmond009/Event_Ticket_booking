@@ -1,7 +1,7 @@
-/** Date helpers. All rendering uses the viewer's local time zone. */
+/** Date helpers using Indian (en-IN) conventions, rendered in the viewer's local time zone. */
 
 export const formatDateTime = (iso: string) =>
-  new Intl.DateTimeFormat("en-GB", {
+  new Intl.DateTimeFormat("en-IN", {
     weekday: "short",
     day: "numeric",
     month: "short",
@@ -13,10 +13,10 @@ export const formatDateTime = (iso: string) =>
 export const dateParts = (iso: string) => {
   const date = new Date(iso);
   return {
-    month: new Intl.DateTimeFormat("en-GB", { month: "short" }).format(date).toUpperCase(),
+    month: new Intl.DateTimeFormat("en-IN", { month: "short" }).format(date).toUpperCase(),
     day: date.getDate(),
-    weekday: new Intl.DateTimeFormat("en-GB", { weekday: "short" }).format(date),
-    time: new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" }).format(date),
+    weekday: new Intl.DateTimeFormat("en-IN", { weekday: "short" }).format(date),
+    time: new Intl.DateTimeFormat("en-IN", { hour: "2-digit", minute: "2-digit" }).format(date),
   };
 };
 

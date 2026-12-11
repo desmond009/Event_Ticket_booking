@@ -8,7 +8,7 @@ describe("Auth API", () => {
     ctx = buildTestContext();
   });
 
-  const validUser = { name: "Ada Lovelace", email: "ada@example.com", password: "s3cretpass" };
+  const validUser = { name: "Ananya Iyer", email: "ananya@example.com", password: "s3cretpass" };
 
   describe("POST /api/auth/register", () => {
     it("creates a user and returns a token without leaking the password hash", async () => {
@@ -18,8 +18,8 @@ describe("Auth API", () => {
       expect(res.body.token).toEqual(expect.any(String));
       expect(res.body.user).toEqual({
         id: expect.any(Number),
-        name: "Ada Lovelace",
-        email: "ada@example.com",
+        name: "Ananya Iyer",
+        email: "ananya@example.com",
         role: "user",
       });
       expect(JSON.stringify(res.body)).not.toContain("password");
@@ -30,7 +30,7 @@ describe("Auth API", () => {
 
       const res = await request(ctx.app)
         .post("/api/auth/register")
-        .send({ ...validUser, email: "ADA@Example.com" });
+        .send({ ...validUser, email: "ANANYA@Example.com" });
 
       expect(res.status).toBe(409);
       expect(res.body.error.code).toBe("EMAIL_TAKEN");

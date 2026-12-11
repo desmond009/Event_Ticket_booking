@@ -71,12 +71,12 @@ export function eventPayload(overrides: Record<string, unknown> = {}) {
   return {
     code: `EVT-${eventCounter}`,
     name: `Test Event ${eventCounter}`,
-    venue: "Main Arena",
+    venue: "NSCI Dome, Mumbai",
     category: "concert",
     startsAt: "2030-02-01T19:30:00.000Z",
-    price: 49.99,
+    price: 499,
     seatsAvailable: 100,
-    description: "A great night out",
+    description: "Ek yaadgaar shaam",
     ...overrides,
   };
 }

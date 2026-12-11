@@ -12,11 +12,11 @@ describe("LoginPage", () => {
     const login = vi.fn().mockResolvedValue(undefined);
     renderAt("/signin", loginRoute, authValue({ login }));
 
-    await userEvent.type(screen.getByLabelText(/email/i), "ada@example.com");
+    await userEvent.type(screen.getByLabelText(/email/i), "aarav@example.com");
     await userEvent.type(screen.getByLabelText(/password/i), "s3cretpass");
     await userEvent.click(screen.getByRole("button", { name: /log in/i }));
 
-    expect(login).toHaveBeenCalledWith("ada@example.com", "s3cretpass");
+    expect(login).toHaveBeenCalledWith("aarav@example.com", "s3cretpass");
     expect(await screen.findByText("home page")).toBeInTheDocument();
   });
 
@@ -26,7 +26,7 @@ describe("LoginPage", () => {
       .mockRejectedValue(new ApiError(401, "INVALID_CREDENTIALS", "Invalid email or password"));
     renderAt("/signin", loginRoute, authValue({ login }));
 
-    await userEvent.type(screen.getByLabelText(/email/i), "ada@example.com");
+    await userEvent.type(screen.getByLabelText(/email/i), "aarav@example.com");
     await userEvent.type(screen.getByLabelText(/password/i), "nope-nope");
     await userEvent.click(screen.getByRole("button", { name: /log in/i }));
 

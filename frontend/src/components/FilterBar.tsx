@@ -70,11 +70,11 @@ export function FilterBar({ filters, onChange }: FilterBarProps) {
             <input id="filter-to" type="date" className="input" value={filters.to?.slice(0, 10) ?? ""} min={filters.from} onChange={(e) => set({ to: e.target.value ? `${e.target.value}T23:59` : "" })} />
           </div>
           <div>
-            <label htmlFor="filter-min" className="label">Min price (£)</label>
+            <label htmlFor="filter-min" className="label">Min price (₹)</label>
             <input id="filter-min" type="number" min={0} className="input" value={filters.minPrice ?? ""} onChange={(e) => set({ minPrice: e.target.value })} />
           </div>
           <div>
-            <label htmlFor="filter-max" className="label">Max price (£)</label>
+            <label htmlFor="filter-max" className="label">Max price (₹)</label>
             <input id="filter-max" type="number" min={0} className="input" value={filters.maxPrice ?? ""} onChange={(e) => set({ maxPrice: e.target.value })} />
           </div>
         </div>

@@ -13,12 +13,12 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
           <p className="font-display text-5xl leading-[1.05] font-extrabold">
             Your next favourite night out is <span className="text-coral">one stub away.</span>
           </p>
-          <p className="mt-4 text-paper/70">Concerts, conferences, sports and theatre, booked in seconds.</p>
+          <p className="mt-4 text-paper/70">Concerts, conferences, cricket and theatre across India, booked in seconds.</p>
         </div>
         <div className="flex gap-3 text-xs text-paper/60">
           <span>🎸 Concerts</span>
           <span>🎤 Conferences</span>
-          <span>🏟️ Sports</span>
+          <span>🏏 Sports</span>
           <span>🎭 Theatre</span>
         </div>
         {/* Decorative floating tickets */}

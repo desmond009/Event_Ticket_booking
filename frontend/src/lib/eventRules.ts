@@ -22,6 +22,11 @@ export function bookingAvailability(
 export const maxTicketsPerBooking = (event: Pick<EventItem, "seatsAvailable">) =>
   Math.min(MAX_TICKETS_PER_BOOKING, event.seatsAvailable);
 
-const currency = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
+const rupees = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+const rupeesWithPaise = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: 2 });
 
-export const formatPrice = (amount: number) => (amount === 0 ? "Free" : currency.format(amount));
+/** Indian rupees with lakh/crore grouping (₹1,50,000); paise only shown when non-zero. */
+export const formatPrice = (amount: number) => {
+  if (amount === 0) return "Free";
+  return Number.isInteger(amount) ? rupees.format(amount) : rupeesWithPaise.format(amount);
+};

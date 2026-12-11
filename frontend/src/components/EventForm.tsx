@@ -94,7 +94,7 @@ export function EventForm({ initial, onSubmit, onCancel }: EventFormProps) {
         <FormField label="Venue" name="venue" required value={form.venue} onChange={update("venue")} error={fieldErrors.venue} />
       </div>
       <FormField label="Date & time" name="startsAt" type="datetime-local" required value={form.startsAt} onChange={update("startsAt")} error={fieldErrors.startsAt} />
-      <FormField label="Ticket price (£)" name="price" type="number" min={0} step="0.01" required value={form.price} onChange={update("price")} error={fieldErrors.price} />
+      <FormField label="Ticket price (₹)" name="price" type="number" min={0} step="1" required value={form.price} onChange={update("price")} error={fieldErrors.price} />
       {!isEdit && (
         <FormField label="Seats available" name="seatsAvailable" type="number" min={0} step={1} required value={form.seatsAvailable} onChange={update("seatsAvailable")} error={fieldErrors.seatsAvailable} />
       )}

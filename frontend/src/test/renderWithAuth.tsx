@@ -4,8 +4,8 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import type { User } from "../api/types";
 import { AuthContext, type AuthContextValue } from "../auth/AuthContext";
 
-export const regularUser: User = { id: 1, name: "Ada", email: "ada@example.com", role: "user" };
-export const adminUser: User = { id: 2, name: "Grace", email: "grace@example.com", role: "admin" };
+export const regularUser: User = { id: 1, name: "Aarav", email: "aarav@example.com", role: "user" };
+export const adminUser: User = { id: 2, name: "Priya", email: "priya@example.com", role: "admin" };
 
 export function authValue(overrides: Partial<AuthContextValue> = {}): AuthContextValue {
   return {

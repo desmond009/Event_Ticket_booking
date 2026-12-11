@@ -31,12 +31,12 @@ describe("Events API", () => {
         id: expect.any(Number),
         code: "ROCK-2030",
         name: payload.name,
-        venue: "Main Arena",
+        venue: "NSCI Dome, Mumbai",
         category: "concert",
         startsAt: "2030-02-01T19:30:00.000Z",
-        price: 49.99,
+        price: 499,
         seatsAvailable: 100,
-        description: "A great night out",
+        description: "Ek yaadgaar shaam",
       });
     });
 
@@ -140,10 +140,10 @@ describe("Events API", () => {
       const res = await request(ctx.app)
         .put(`/api/events/${event.id}`)
         .set(bearer(adminToken))
-        .send({ name: "Renamed", price: 75 });
+        .send({ name: "Renamed", price: 750 });
 
       expect(res.status).toBe(200);
-      expect(res.body.event).toEqual({ ...event, name: "Renamed", price: 75 });
+      expect(res.body.event).toEqual({ ...event, name: "Renamed", price: 750 });
     });
 
     it("allows an event to keep its own code", async () => {
@@ -152,7 +152,7 @@ describe("Events API", () => {
       await request(ctx.app)
         .put(`/api/events/${event.id}`)
         .set(bearer(adminToken))
-        .send({ code: "keep-me", venue: "New Hall" })
+        .send({ code: "keep-me", venue: "Shanmukhananda Hall, Mumbai" })
         .expect(200);
     });
 

@@ -12,36 +12,36 @@ describe("GET /api/events/search", () => {
     token = (await registerUser(ctx.app)).token;
 
     const jazz = await createEvent(ctx.app, admin, {
-      code: "JAZZ",
-      name: "Midnight Jazz Session",
-      venue: "Blue Note Club",
+      code: "GHAZAL",
+      name: "Midnight Ghazal Session",
+      venue: "Blue Frog Lounge, Mumbai",
       category: "concert",
       startsAt: "2030-01-10T21:00:00.000Z",
-      price: 30,
+      price: 300,
     });
     const devcon = await createEvent(ctx.app, admin, {
       code: "DEVCON",
-      name: "DevCon 2030",
-      venue: "Expo Centre",
+      name: "DevCon India 2030",
+      venue: "India Expo Centre, Greater Noida",
       category: "conference",
       startsAt: "2030-02-15T09:00:00.000Z",
-      price: 250,
+      price: 2500,
     });
     const derby = await createEvent(ctx.app, admin, {
       code: "DERBY",
-      name: "City Derby",
-      venue: "National Stadium",
+      name: "Kolkata Derby",
+      venue: "Salt Lake Stadium, Kolkata",
       category: "sports",
       startsAt: "2030-03-20T15:00:00.000Z",
-      price: 80,
+      price: 800,
     });
     const hamlet = await createEvent(ctx.app, admin, {
-      code: "HAMLET",
-      name: "Hamlet",
-      venue: "Expo Centre Theatre",
+      code: "TUGHLAQ",
+      name: "Tughlaq",
+      venue: "India Expo Centre Theatre, Greater Noida",
       category: "theatre",
       startsAt: "2030-01-02T19:00:00.000Z",
-      price: 55.5,
+      price: 555.5,
     });
     ids = { jazz: jazz.id, devcon: devcon.id, derby: derby.id, hamlet: hamlet.id };
   });
@@ -63,7 +63,7 @@ describe("GET /api/events/search", () => {
   });
 
   it("matches name case-insensitively and partially", async () => {
-    expect(idsOf(await search({ name: "jazz" }))).toEqual([ids.jazz]);
+    expect(idsOf(await search({ name: "ghazal" }))).toEqual([ids.jazz]);
   });
 
   it("matches venue partially", async () => {
@@ -86,7 +86,7 @@ describe("GET /api/events/search", () => {
   });
 
   it("filters by an inclusive price range", async () => {
-    expect(idsOf(await search({ minPrice: 30, maxPrice: 80 }))).toEqual([
+    expect(idsOf(await search({ minPrice: 300, maxPrice: 800 }))).toEqual([
       ids.hamlet,
       ids.jazz,
       ids.derby,
@@ -94,11 +94,11 @@ describe("GET /api/events/search", () => {
   });
 
   it("combines filters with AND semantics", async () => {
-    expect(idsOf(await search({ venue: "expo", maxPrice: 100 }))).toEqual([ids.hamlet]);
+    expect(idsOf(await search({ venue: "expo", maxPrice: 1000 }))).toEqual([ids.hamlet]);
   });
 
   it("excludes events that have already started unless an earlier 'from' is requested", async () => {
-    ctx.clock.set(new Date("2030-01-05T00:00:00.000Z")); // Hamlet is now in the past
+    ctx.clock.set(new Date("2030-01-05T00:00:00.000Z")); // Tughlaq is now in the past
 
     expect(idsOf(await search({}))).not.toContain(ids.hamlet);
     expect(idsOf(await search({ from: "2030-01-01T00:00:00.000Z" }))).toContain(ids.hamlet);

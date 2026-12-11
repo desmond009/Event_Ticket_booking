@@ -4,10 +4,10 @@ import type { EventCategory } from "../api/types";
 export const CATEGORY_STYLES: Record<EventCategory, { label: string; emoji: string; stub: string; badge: string }> = {
   concert: { label: "Concert", emoji: "🎸", stub: "bg-coral", badge: "bg-coral/10 text-coral-dark" },
   conference: { label: "Conference", emoji: "🎤", stub: "bg-sky", badge: "bg-sky/10 text-sky" },
-  sports: { label: "Sports", emoji: "🏟️", stub: "bg-mint", badge: "bg-mint/10 text-mint" },
+  sports: { label: "Sports", emoji: "🏏", stub: "bg-mint", badge: "bg-mint/10 text-mint" },
   theatre: { label: "Theatre", emoji: "🎭", stub: "bg-plum", badge: "bg-plum/10 text-plum" },
   comedy: { label: "Comedy", emoji: "😂", stub: "bg-sun", badge: "bg-sun/15 text-amber-700" },
-  festival: { label: "Festival", emoji: "🎪", stub: "bg-pink-500", badge: "bg-pink-500/10 text-pink-600" },
+  festival: { label: "Festival", emoji: "🪔", stub: "bg-pink-500", badge: "bg-pink-500/10 text-pink-600" },
   other: { label: "Other", emoji: "✨", stub: "bg-ink", badge: "bg-ink/10 text-ink" },
 };
 
