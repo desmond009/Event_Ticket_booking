@@ -62,3 +62,35 @@ export async function loginAsAdmin(ctx: TestContext): Promise<{ token: string }>
 }
 
 export const bearer = (token: string) => ({ Authorization: `Bearer ${token}` });
+
+let eventCounter = 0;
+
+/** A valid event payload one month after TEST_NOW; override any field per test. */
+export function eventPayload(overrides: Record<string, unknown> = {}) {
+  eventCounter += 1;
+  return {
+    code: `EVT-${eventCounter}`,
+    name: `Test Event ${eventCounter}`,
+    venue: "Main Arena",
+    category: "concert",
+    startsAt: "2030-02-01T19:30:00.000Z",
+    price: 49.99,
+    seatsAvailable: 100,
+    description: "A great night out",
+    ...overrides,
+  };
+}
+
+/** Creates an event as the given admin and returns the API representation. */
+export async function createEvent(
+  app: Express,
+  adminToken: string,
+  overrides: Record<string, unknown> = {},
+) {
+  const res = await request(app)
+    .post("/api/events")
+    .set(bearer(adminToken))
+    .send(eventPayload(overrides))
+    .expect(201);
+  return res.body.event;
+}
