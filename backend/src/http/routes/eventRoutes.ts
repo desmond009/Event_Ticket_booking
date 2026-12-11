@@ -1,7 +1,9 @@
 import { Router, type Request } from "express";
 import { NotFoundError } from "../../domain/errors";
+import type { BookingService } from "../../services/bookingService";
 import type { EventService } from "../../services/eventService";
-import { requireAdmin } from "../middleware/authenticate";
+import { currentUserId, requireAdmin } from "../middleware/authenticate";
+import { addSeatsSchema, bookTicketsSchema } from "../validation/bookingSchemas";
 import {
   createEventSchema,
   eventIdParam,
@@ -18,7 +20,7 @@ export const eventIdFrom = (req: Request): number => {
 };
 
 /** Mounted behind `authenticate`, so every route here requires a logged-in user. */
-export function eventRoutes(events: EventService): Router {
+export function eventRoutes(events: EventService, bookings: BookingService): Router {
   const router = Router();
 
   router.get("/", (_req, res) => {
@@ -46,6 +48,18 @@ export function eventRoutes(events: EventService): Router {
   router.delete("/:id", requireAdmin, (req, res) => {
     events.delete(eventIdFrom(req));
     res.status(204).end();
+  });
+
+  router.post("/:id/book", (req, res) => {
+    const eventId = eventIdFrom(req);
+    const { tickets } = validate(bookTicketsSchema, req.body);
+    res.status(201).json({ booking: bookings.book(currentUserId(req), eventId, tickets) });
+  });
+
+  router.post("/:id/add-seats", requireAdmin, (req, res) => {
+    const eventId = eventIdFrom(req);
+    const { seats } = validate(addSeatsSchema, req.body);
+    res.json({ event: events.addSeats(eventId, seats) });
   });
 
   return router;

@@ -127,6 +127,29 @@ export class EventRepository {
     return row && toEvent(row);
   }
 
+  /**
+   * Atomically takes `count` seats only if that many remain.
+   * The guard lives in the UPDATE itself, so seats can never go negative.
+   * @returns false when there were not enough seats (nothing changes)
+   */
+  reserveSeats(id: number, count: number): boolean {
+    const result = this.db
+      .prepare("UPDATE events SET seats_available = seats_available - ? WHERE id = ? AND seats_available >= ?")
+      .run(count, id, count);
+    return Number(result.changes) === 1;
+  }
+
+  /** Adds seats back (cancellation) or new capacity (admin add-seats). */
+  increaseSeats(id: number, count: number): Event | undefined {
+    const row = queryOne<EventRow>(
+      this.db,
+      "UPDATE events SET seats_available = seats_available + ? WHERE id = ? RETURNING *",
+      count,
+      id,
+    );
+    return row && toEvent(row);
+  }
+
   delete(id: number): boolean {
     return Number(this.db.prepare("DELETE FROM events WHERE id = ?").run(id).changes) > 0;
   }

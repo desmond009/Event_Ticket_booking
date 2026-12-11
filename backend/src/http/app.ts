@@ -2,14 +2,17 @@ import express, { type Express } from "express";
 import cors from "cors";
 import type { Database } from "../db/database";
 import type { Clock } from "../domain/clock";
+import { BookingRepository } from "../repositories/bookingRepository";
 import { EventRepository } from "../repositories/eventRepository";
 import { UserRepository } from "../repositories/userRepository";
 import { AuthService } from "../services/authService";
+import { BookingService } from "../services/bookingService";
 import { EventService } from "../services/eventService";
 import { TokenService, type TokenConfig } from "../services/tokenService";
 import { authenticate } from "./middleware/authenticate";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler";
 import { authRoutes } from "./routes/authRoutes";
+import { bookingRoutes } from "./routes/bookingRoutes";
 import { eventRoutes } from "./routes/eventRoutes";
 
 export interface AppDependencies {
@@ -27,7 +30,9 @@ export function createApp({ db, clock, auth, corsOrigin }: AppDependencies): Exp
   const tokens = new TokenService(auth);
   const users = new UserRepository(db);
   const authService = new AuthService(users, tokens);
-  const eventService = new EventService(new EventRepository(db), clock);
+  const eventRepository = new EventRepository(db);
+  const eventService = new EventService(eventRepository, clock);
+  const bookingService = new BookingService(db, eventRepository, new BookingRepository(db), clock);
   const requireAuth = authenticate(tokens);
 
   const app = express();
@@ -38,7 +43,8 @@ export function createApp({ db, clock, auth, corsOrigin }: AppDependencies): Exp
     res.json({ status: "ok" });
   });
   app.use("/api/auth", authRoutes(authService, requireAuth));
-  app.use("/api/events", requireAuth, eventRoutes(eventService));
+  app.use("/api/events", requireAuth, eventRoutes(eventService, bookingService));
+  app.use("/api/bookings", requireAuth, bookingRoutes(bookingService));
 
   app.use(notFoundHandler);
   app.use(errorHandler);

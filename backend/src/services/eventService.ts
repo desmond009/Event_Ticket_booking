@@ -109,6 +109,13 @@ export class EventService {
     return toEventDto(this.events.update(id, changes)!);
   }
 
+  /** Admin operation to release extra capacity for an event. */
+  addSeats(id: number, seats: number): EventDto {
+    const event = this.events.increaseSeats(id, seats);
+    if (!event) throw new NotFoundError("Event not found");
+    return toEventDto(event);
+  }
+
   delete(id: number): void {
     if (!this.events.delete(id)) throw new NotFoundError("Event not found");
   }
