@@ -36,9 +36,16 @@ describe("maxTicketsPerBooking", () => {
 });
 
 describe("formatPrice", () => {
-  it("formats amounts as currency and shows zero as Free", () => {
-    expect(formatPrice(45)).toBe("£45.00");
-    expect(formatPrice(1234.5)).toBe("£1,234.50");
+  it("formats amounts in rupees, dropping paise for whole amounts", () => {
+    expect(formatPrice(499)).toBe("₹499");
+    expect(formatPrice(1234.5)).toBe("₹1,234.50");
+  });
+
+  it("uses Indian digit grouping (lakhs)", () => {
+    expect(formatPrice(150000)).toBe("₹1,50,000");
+  });
+
+  it("shows zero as Free", () => {
     expect(formatPrice(0)).toBe("Free");
   });
 });

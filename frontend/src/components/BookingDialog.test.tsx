@@ -5,15 +5,15 @@ import { BookingDialog } from "./BookingDialog";
 
 describe("BookingDialog", () => {
   it("starts at one ticket and shows the running total", async () => {
-    render(<BookingDialog event={makeEvent({ price: 45 })} onConfirm={vi.fn()} onClose={vi.fn()} />);
+    render(<BookingDialog event={makeEvent({ price: 499 })} onConfirm={vi.fn()} onClose={vi.fn()} />);
 
     expect(screen.getByLabelText(/number of tickets/i)).toHaveValue(1);
-    expect(screen.getByTestId("booking-total")).toHaveTextContent("£45.00");
+    expect(screen.getByTestId("booking-total")).toHaveTextContent("₹499");
 
     await userEvent.click(screen.getByRole("button", { name: /add a ticket/i }));
 
     expect(screen.getByLabelText(/number of tickets/i)).toHaveValue(2);
-    expect(screen.getByTestId("booking-total")).toHaveTextContent("£90.00");
+    expect(screen.getByTestId("booking-total")).toHaveTextContent("₹998");
   });
 
   it("does not let the user go below 1 or above the seats available", async () => {

@@ -9,9 +9,9 @@ describe("EventCard", () => {
   it("shows the key event details", () => {
     render(<EventCard event={makeEvent()} now={now} onBook={() => {}} />);
 
-    expect(screen.getByRole("heading", { name: "Neon Nights" })).toBeInTheDocument();
-    expect(screen.getByText("Electric Ballroom")).toBeInTheDocument();
-    expect(screen.getByText("£45.00")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Sufi Nights" })).toBeInTheDocument();
+    expect(screen.getByText("Purana Qila, New Delhi")).toBeInTheDocument();
+    expect(screen.getByText("₹1,499")).toBeInTheDocument();
     expect(screen.getByText(/120 seats left/i)).toBeInTheDocument();
     expect(screen.getByText(/concert/i)).toBeInTheDocument();
   });

@@ -7,9 +7,9 @@ describe("BookingCard", () => {
   it("shows tickets, total and status", () => {
     render(<BookingCard booking={makeBooking()} onCancel={vi.fn()} />);
 
-    expect(screen.getByText("Neon Nights")).toBeInTheDocument();
+    expect(screen.getByText("Sufi Nights")).toBeInTheDocument();
     expect(screen.getByText(/2 tickets/i)).toBeInTheDocument();
-    expect(screen.getByText("£90.00")).toBeInTheDocument();
+    expect(screen.getByText("₹2,998")).toBeInTheDocument();
     expect(screen.getByText(/confirmed/i)).toBeInTheDocument();
   });
 
