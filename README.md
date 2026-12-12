@@ -4,6 +4,8 @@ A full-stack event ticket booking app for India, built test-first for the Incuby
 Users browse and search upcoming concerts, conferences, cricket and football, theatre and stand-up
 across Indian cities, book tickets and manage their bookings. Admins manage the event catalogue and capacity.
 
+**🔗 Live demo: https://ticketstub.onrender.com** (free plan: the first load after it has been idle can take 30–60 seconds; demo logins are listed below.)
+
 | Layer    | Stack |
 |----------|-------|
 | Backend  | Node.js 22+ (tested on 26) · TypeScript · Express 5 · SQLite (built-in `node:sqlite`, file-backed) · JWT · bcrypt · Zod |
@@ -192,7 +194,7 @@ Interpretations I made where the brief left room:
 
 In production the app runs as a single service: Express serves the API under `/api` and the built React app for every other path. Setting `STATIC_DIR` turns this on, and it is covered by `backend/tests/staticSite.test.ts`.
 
-[`render.yaml`](render.yaml) is a [Render](https://render.com) Blueprint for the free plan:
+The live demo runs at **https://ticketstub.onrender.com**. [`render.yaml`](render.yaml) is a [Render](https://render.com) Blueprint for the free plan:
 
 1. On Render, choose **New → Blueprint** and connect this GitHub repo.
 2. Render reads `render.yaml`. It builds the frontend, installs the backend, generates a random `JWT_SECRET` and sets `TZ=Asia/Kolkata`.
